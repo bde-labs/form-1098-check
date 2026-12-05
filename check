@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -u
+cd "$(dirname "$0")" || exit 1
+export PYTHONDONTWRITEBYTECODE=1
+fail=0
+python3 -B -m unittest discover -s tests -t . || fail=1
+expect() {
+  want=$1
+  shift
+  python3 -B -m form_1098_check "$@" >/dev/null 2>&1
+  code=$?
+  [ "$code" -eq "$want" ] || { echo "expected exit $want for: $*, got $code"; fail=1; }
+}
+for name in clean below_threshold points_split same_year credit prepaid prepaid_option; do
+  expect 0 samples/$name.json
+done
+for name in mip_599 prepaid_wrong seller_interest government_interest late_origination acquisition_year refinance_points heloc_points percent_points over_cap property_missing box9_one two_properties missing_fact several; do
+  expect 1 samples/$name.json
+done
+expect 2 samples/not_json.txt
+expect 2 samples/missing.json
+expect 2 --bogus
+expect 2
+if [ $fail -eq 0 ]; then echo "check: ok"; else echo "check: FAILED"; fail=1; fi
+exit $fail
