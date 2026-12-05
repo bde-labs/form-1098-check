@@ -1,0 +1,41 @@
+{
+ "tax_year": 2026,
+ "records": [
+  {
+   "id": "loan-001",
+   "box1": 12000.0,
+   "box2": 3500.0,
+   "box3": "2020-06-15",
+   "box4": 0.0,
+   "box5": 0.0,
+   "box6": 0.0,
+   "box7": true,
+   "box8": "1 Example Lane, made-up",
+   "box9": null,
+   "box10": "",
+   "box11": "2025-03-01",
+   "facts": {
+    "interest_from_borrower": 12000.0,
+    "interest_from_seller": 0.0,
+    "interest_from_government": 0.0,
+    "refund_paid_same_year": 0.0,
+    "refund_prior_year_paid_in_year": 0.0,
+    "refund_given_as_credit": false,
+    "prepaid_accrued_by_dec31": 0.0,
+    "prepaid_accrued_jan1_to_jan15": 0.0,
+    "prepaid_accrued_after_jan15": 0.0,
+    "points_paid": 0.0,
+    "mip_paid": 0.0,
+    "loan_principal": 300000.0,
+    "points_designated_on_closing_statement": true,
+    "points_percent_of_principal": true,
+    "points_customary_in_area": true,
+    "purchase_of_principal_residence": true,
+    "points_paid_directly_by_payer": true,
+    "loan_is_refinance": false,
+    "loan_is_home_equity_or_line_of_credit": false,
+    "property_count": 1
+   }
+  }
+ ]
+}
